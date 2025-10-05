@@ -18,7 +18,7 @@ interface ChatProps {
 
 const Chat: React.FC<ChatProps> = ({
   onSendMessage,
-  initialMessage = "Hello! I'm ASTREA AI, your cosmic assistant. How can I help you explore the universe of knowledge today?",
+  initialMessage = "Hello! I'm COSMIC AI, your cosmic assistant. How can I help you explore the universe of knowledge today?",
 }: ChatProps) => {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
@@ -53,12 +53,15 @@ const Chat: React.FC<ChatProps> = ({
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const { state } = location;
+    if (!state?.preventScroll) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, isTyping]);
+  }, [messages, isTyping, location]);
 
   // If there's a query param ?q=..., auto-send it once on mount
   useEffect(() => {
@@ -300,7 +303,7 @@ const Chat: React.FC<ChatProps> = ({
               <Bot className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-              ASTREA AI
+              COSMIC AI
             </h1>
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
           </div>

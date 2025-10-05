@@ -9,7 +9,7 @@ const Dashboard: React.FC = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/chat?q=${encodeURIComponent(searchQuery)}`);
+      navigate(`/chat?q=${encodeURIComponent(searchQuery)}`, { state: { preventScroll: true } });
     }
   };
 
@@ -29,7 +29,7 @@ const Dashboard: React.FC = () => {
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-bold mb-6">
             <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-              ASTREA
+              COSMIC
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-4">

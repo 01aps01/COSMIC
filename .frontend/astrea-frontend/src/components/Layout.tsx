@@ -46,10 +46,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 transition={{ duration: 0.8 }}
                 className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center"
               >
-                <span className="text-white font-bold text-lg">A</span>
+                <span className="text-white font-bold text-lg">C</span>
               </motion.div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                ASTREA
+                COSMIC
               </h1>
             </Link>
 
